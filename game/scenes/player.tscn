@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dftrpkfy22rxb"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Texture2D" path="res://assets/mc.png" id="2_dqkch"]
+[ext_resource type="Texture2D" path="res://assets/coin.png" id="3_qlg0r"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
+radius = 420.44
+height = 2835.7158
+
+[node name="player" type="Node2D" unique_id=1555818754]
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1952998610]
+position = Vector2(550, 317)
+scale = Vector2(0.27999985, 0.27999985)
+script = ExtResource("1_qhqgy")
+speed = 1500
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=413459030]
+position = Vector2(17, 5)
+texture = ExtResource("2_dqkch")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1563405851]
+position = Vector2(-21.428583, 89.28577)
+shape = SubResource("CapsuleShape2D_tuyoq")
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=1683714481]
+zoom = Vector2(0.26, 0.26)
+limit_left = -2813
+limit_top = -1484
+limit_right = 4164
+limit_bottom = 2378
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="player" unique_id=975881407]
+
+[node name="coinLabel" type="Label" parent="player/CanvasLayer" unique_id=1743351603]
+offset_left = 21.0
+offset_top = 18.0
+offset_right = 238.0
+offset_bottom = 101.0
+theme_override_constants/outline_size = 26
+theme_override_font_sizes/font_size = 60
+text = "    s: 0"
+
+[node name="coinLabelImage" type="Sprite2D" parent="player/CanvasLayer" unique_id=2000601455]
+position = Vector2(43, 93.00001)
+scale = Vector2(0.07208333, 0.07208333)
+texture = ExtResource("3_qlg0r")

@@ -1,45 +1,50 @@
 [gd_scene format=3 uid="uid://jhyuywgfd0sf"]
 
-[ext_resource type="Script" uid="uid://6hauiew6kkdl" path="res://scripts/menu.gd" id="1_yqeox"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_con2f"]
+[ext_resource type="Texture2D" path="res://assets/mc.png" id="2_mhnvy"]
+[ext_resource type="Texture2D" path="res://assets/coin.png" id="3_4ytvr"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1696386938]
-script = ExtResource("1_yqeox")
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
+radius = 420.44
+height = 2835.7158
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1729029102]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0.8616171, 0.86421245, 1)
+[node name="player" type="Node2D" unique_id=1555818754]
 
-[node name="Label" type="Label" parent="." unique_id=1403332822]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -60.0
-offset_right = 60.0
-offset_bottom = 23.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 137
-theme_override_font_sizes/font_size = 90
-text = "FUCKING GAME"
+[node name="player" type="CharacterBody2D" parent="." unique_id=1952998610]
+position = Vector2(550, 317)
+scale = Vector2(0.27999985, 0.27999985)
+script = ExtResource("1_con2f")
+speed = 1500
 
-[node name="startGame" type="Button" parent="." unique_id=203294997]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -48.0
-offset_top = -15.5
-offset_right = 48.0
-offset_bottom = 15.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 69
-text = "Start Game"
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=413459030]
+position = Vector2(17, 5)
+texture = ExtResource("2_mhnvy")
 
-[connection signal="pressed" from="startGame" to="." method="_on_start_game_pressed"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1563405851]
+position = Vector2(-21.428583, 89.28577)
+shape = SubResource("CapsuleShape2D_tuyoq")
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=1683714481]
+zoom = Vector2(0.26, 0.26)
+limit_left = -2813
+limit_top = -1484
+limit_right = 4164
+limit_bottom = 2378
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="player" unique_id=975881407]
+
+[node name="coinLabel" type="Label" parent="player/CanvasLayer" unique_id=1743351603]
+offset_left = 21.0
+offset_top = 18.0
+offset_right = 238.0
+offset_bottom = 101.0
+theme_override_constants/outline_size = 26
+theme_override_font_sizes/font_size = 60
+text = "    s: 0"
+
+[node name="coinLabelImage" type="Sprite2D" parent="player/CanvasLayer" unique_id=2000601455]
+position = Vector2(43, 93.00001)
+scale = Vector2(0.07208333, 0.07208333)
+texture = ExtResource("3_4ytvr")
