@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dau28x7bv5yhq"]
+
+[ext_resource type="PackedScene" uid="uid://cqja3jkys2o68" path="res://scenes/player.tscn" id="1_1pn4d"]
+[ext_resource type="Texture2D" uid="uid://d2teqnup5ylh0" path="res://assets/grass.jpg" id="2_ah8om"]
+[ext_resource type="PackedScene" uid="uid://xmkbquhx7by4" path="res://scenes/eviler.tscn" id="3_1pn4d"]
+[ext_resource type="Script" uid="uid://d2kqaejpvuu4t" path="res://scripts/next_level.gd" id="4_hhfj6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wae8j"]
+size = Vector2(176, 1173.4023)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ha73p"]
+size = Vector2(1949, 177.21179)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vcx5n"]
+size = Vector2(548, 1484)
+
+[node name="level_3" type="Node2D" unique_id=592248584]
+
+[node name="player" parent="." unique_id=848852499 instance=ExtResource("1_1pn4d")]
+position = Vector2(-2973, 56)
+
+[node name="background" type="Sprite2D" parent="." unique_id=1498164248]
+z_index = -5
+position = Vector2(657, 432.00006)
+scale = Vector2(10.893894, 10.893893)
+texture = ExtResource("2_ah8om")
+
+[node name="walls" type="Node2D" parent="." unique_id=1983422383]
+position = Vector2(-1717, -1103)
+scale = Vector2(3.614562, 3.614562)
+
+[node name="wall" type="StaticBody2D" parent="walls" unique_id=265737788]
+position = Vector2(-170, 313)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall" unique_id=104980601]
+position = Vector2(-225, 129)
+scale = Vector2(1, 0.9988049)
+shape = SubResource("RectangleShape2D_wae8j")
+
+[node name="wall2" type="StaticBody2D" parent="walls" unique_id=1499552422]
+position = Vector2(1934, 313)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall2" unique_id=308571021]
+position = Vector2(-225, 92)
+scale = Vector2(1, 0.9988049)
+shape = SubResource("RectangleShape2D_wae8j")
+
+[node name="wall3" type="StaticBody2D" parent="walls" unique_id=1224132033]
+position = Vector2(667, -188)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall3" unique_id=1160191002]
+position = Vector2(-19, -4)
+scale = Vector2(1, 0.9988049)
+shape = SubResource("RectangleShape2D_ha73p")
+
+[node name="wall4" type="StaticBody2D" parent="walls" unique_id=1610908210]
+position = Vector2(677.5372, 1048.2598)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall4" unique_id=759308604]
+position = Vector2(-19, -4)
+scale = Vector2(1, 0.9988049)
+shape = SubResource("RectangleShape2D_ha73p")
+
+[node name="enemies" type="Node2D" parent="." unique_id=1035069604]
+
+[node name="eviler" parent="enemies" unique_id=339047887 instance=ExtResource("3_1pn4d")]
+position = Vector2(-129, 444.00003)
+scale = Vector2(0.29293552, 0.29293552)
+
+[node name="next_level" type="Area2D" parent="." unique_id=1168031058]
+position = Vector2(4019, -38)
+script = ExtResource("4_hhfj6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="next_level" unique_id=2132745366]
+position = Vector2(5, 683)
+shape = SubResource("RectangleShape2D_vcx5n")
+
+[connection signal="body_entered" from="next_level" to="next_level" method="_on_body_entered_2"]

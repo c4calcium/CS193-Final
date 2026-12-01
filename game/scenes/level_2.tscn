@@ -3,12 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://cqja3jkys2o68" path="res://scenes/player.tscn" id="1_jm1iu"]
 [ext_resource type="PackedScene" uid="uid://bygwv5d52o52f" path="res://scenes/evil.tscn" id="3_pbc48"]
 [ext_resource type="Texture2D" uid="uid://d2teqnup5ylh0" path="res://assets/grass.jpg" id="4_b4j7a"]
+[ext_resource type="Script" uid="uid://d2kqaejpvuu4t" path="res://scripts/next_level.gd" id="4_eqxsl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eqxsl"]
 size = Vector2(176, 1173.4023)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b4j7a"]
 size = Vector2(1949, 177.21179)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wo48x"]
+size = Vector2(548, 1484)
 
 [node name="level_2" type="Node2D" unique_id=130545049]
 
@@ -62,3 +66,13 @@ shape = SubResource("RectangleShape2D_b4j7a")
 [node name="evil" parent="enemies" unique_id=275043679 instance=ExtResource("3_pbc48")]
 position = Vector2(-1065, 416)
 scale = Vector2(0.28000122, 0.28000122)
+
+[node name="next_level" type="Area2D" parent="." unique_id=1052739350]
+position = Vector2(4019, -38)
+script = ExtResource("4_eqxsl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="next_level" unique_id=1773487659]
+position = Vector2(5, 683)
+shape = SubResource("RectangleShape2D_wo48x")
+
+[connection signal="body_entered" from="next_level" to="next_level" method="_on_body_entered_2"]

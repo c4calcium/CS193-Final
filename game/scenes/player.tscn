@@ -16,8 +16,8 @@ height = 2835.7158
 [node name="player" type="Node2D" unique_id=848852499]
 z_index = 5
 
-[node name="player" type="CharacterBody2D" parent="." unique_id=1182454180]
-position = Vector2(550, 317)
+[node name="player" type="CharacterBody2D" parent="." unique_id=1182454180 groups=["player"]]
+position = Vector2(4, 7)
 scale = Vector2(0.27999985, 0.27999985)
 script = ExtResource("1_qhqgy")
 speed = 1500
