@@ -12,4 +12,6 @@ func _process(delta: float) -> void:
 
 
 func _on_start_game_pressed() -> void:
+	Global.coins = 0
+	Global.weapon = "wooden"
 	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
