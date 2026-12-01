@@ -1,15 +1,9 @@
 [gd_scene format=3 uid="uid://biq2ubv708xcu"]
 
-[ext_resource type="Script" uid="uid://dgqmcknfjyhst" path="res://scripts/player.gd" id="1_bswci"]
-[ext_resource type="Texture2D" uid="uid://c1xkeciiurnkx" path="res://assets/mc.png" id="2_4nkto"]
+[ext_resource type="PackedScene" uid="uid://cqja3jkys2o68" path="res://scenes/player.tscn" id="1_5xbjy"]
 [ext_resource type="Texture2D" uid="uid://d2teqnup5ylh0" path="res://assets/grass.jpg" id="3_fcfvj"]
-[ext_resource type="Texture2D" uid="uid://cmqjis7y6afg0" path="res://assets/coin.png" id="3_pa8r4"]
 [ext_resource type="PackedScene" uid="uid://inpwqqh3ytcp" path="res://scenes/coin.tscn" id="4_5xbjy"]
 [ext_resource type="Script" uid="uid://d2kqaejpvuu4t" path="res://scripts/next_level.gd" id="5_4nkto"]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rcub8"]
-radius = 420.44
-height = 2835.7158
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ypfh"]
 size = Vector2(176, 1173.4023)
@@ -22,28 +16,7 @@ size = Vector2(548, 1484)
 
 [node name="level_1" type="Node2D" unique_id=136998656]
 
-[node name="player" type="CharacterBody2D" parent="." unique_id=71693191]
-position = Vector2(550, 317)
-scale = Vector2(0.27999985, 0.27999985)
-script = ExtResource("1_bswci")
-speed = 1500
-
-[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=881973086]
-position = Vector2(17, 5)
-texture = ExtResource("2_4nkto")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1556693515]
-position = Vector2(-21.428583, 89.28577)
-shape = SubResource("CapsuleShape2D_rcub8")
-
-[node name="Camera2D" type="Camera2D" parent="player" unique_id=489190810]
-zoom = Vector2(0.26, 0.26)
-limit_left = -2813
-limit_top = -1484
-limit_right = 4164
-limit_bottom = 2378
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
+[node name="player" parent="." unique_id=848852499 instance=ExtResource("1_5xbjy")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="player" unique_id=299962379]
 

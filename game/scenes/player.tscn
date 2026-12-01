@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cqja3jkys2o68"]
+
+[ext_resource type="Script" uid="uid://dgqmcknfjyhst" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://c1xkeciiurnkx" path="res://assets/mc.png" id="2_dqkch"]
+[ext_resource type="Texture2D" uid="uid://b1qtcftncdl2p" path="res://assets/wooden_sword.png" id="2_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://cmqjis7y6afg0" path="res://assets/coin.png" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://bcrrqh8ck7qby" path="res://assets/stone_sword.png" id="3_tuyoq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8ypfh"]
+radius = 213.46663
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
+radius = 420.44
+height = 2835.7158
+
+[node name="player" type="Node2D" unique_id=848852499]
+z_index = 5
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1182454180 groups=["player"]]
+position = Vector2(4, 7)
+scale = Vector2(0.27999985, 0.27999985)
+script = ExtResource("1_qhqgy")
+speed = 1500
+
+[node name="sword" type="Area2D" parent="player" unique_id=1530063913]
+position = Vector2(-1964.2867, -1132.1434)
+scale = Vector2(3.5714304, 3.5714304)
+
+[node name="wooden" type="Sprite2D" parent="player/sword" unique_id=208146057]
+position = Vector2(710, 324.99997)
+scale = Vector2(0.28000063, 0.28000063)
+texture = ExtResource("2_qlg0r")
+offset = Vector2(-442.85352, 42.86084)
+
+[node name="stone" type="Sprite2D" parent="player/sword" unique_id=531816889]
+visible = false
+position = Vector2(710, 325)
+scale = Vector2(0.28000063, 0.28000063)
+texture = ExtResource("3_tuyoq")
+offset = Vector2(-442.85352, 42.860718)
+
+[node name="swordHitbox" type="CollisionShape2D" parent="player/sword" unique_id=1090944765]
+position = Vector2(865, 314)
+shape = SubResource("CircleShape2D_8ypfh")
+
+[node name="cooldown" type="Timer" parent="player/sword" unique_id=820677818]
+wait_time = 0.5
+one_shot = true
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=394910627]
+position = Vector2(17, 5)
+texture = ExtResource("2_dqkch")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1145817402]
+position = Vector2(-21.428583, 89.28577)
+shape = SubResource("CapsuleShape2D_tuyoq")
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=764675920]
+zoom = Vector2(0.26, 0.26)
+limit_left = -2813
+limit_top = -1484
+limit_right = 4164
+limit_bottom = 2378
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="player" unique_id=1460522087]
+
+[node name="coinLabel" type="Label" parent="player/CanvasLayer" unique_id=1020590538]
+offset_left = 21.0
+offset_top = 18.0
+offset_right = 238.0
+offset_bottom = 101.0
+theme_override_constants/outline_size = 26
+theme_override_font_sizes/font_size = 60
+text = "    s: 0"
+
+[node name="coinLabelImage" type="Sprite2D" parent="player/CanvasLayer" unique_id=44059435]
+position = Vector2(43, 93.00001)
+scale = Vector2(0.07208333, 0.07208333)
+texture = ExtResource("3_qlg0r")
+
+[connection signal="timeout" from="player/sword/cooldown" to="player" method="_on_cooldown_timeout"]
