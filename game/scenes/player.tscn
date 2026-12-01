@@ -14,6 +14,7 @@ radius = 420.44
 height = 2835.7158
 
 [node name="player" type="Node2D" unique_id=848852499]
+z_index = 5
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=1182454180]
 position = Vector2(550, 317)
@@ -38,7 +39,7 @@ scale = Vector2(0.28000063, 0.28000063)
 texture = ExtResource("3_tuyoq")
 offset = Vector2(-442.85352, 42.860718)
 
-[node name="hitbox" type="CollisionShape2D" parent="player/sword" unique_id=1090944765]
+[node name="swordHitbox" type="CollisionShape2D" parent="player/sword" unique_id=1090944765]
 position = Vector2(865, 314)
 shape = SubResource("CircleShape2D_8ypfh")
 

@@ -1,50 +1,23 @@
 [gd_scene format=3 uid="uid://inpwqqh3ytcp"]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_11l1o"]
-[ext_resource type="Texture2D" path="res://assets/mc.png" id="2_d14el"]
-[ext_resource type="Texture2D" path="res://assets/coin.png" id="2_i64fm"]
+[ext_resource type="Script" uid="uid://dkbxhok8j7li0" path="res://scripts/coin.gd" id="1_i64fm"]
+[ext_resource type="Texture2D" uid="uid://cmqjis7y6afg0" path="res://assets/coin.png" id="2_i64fm"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
-radius = 420.44
-height = 2835.7158
+[sub_resource type="CircleShape2D" id="CircleShape2D_4nkto"]
+radius = 589.26
 
-[node name="player" type="Node2D" unique_id=1555818754]
+[node name="coin" type="Node2D" unique_id=642004250]
+scale = Vector2(0.26235193, 0.26235193)
+script = ExtResource("1_i64fm")
 
-[node name="player" type="CharacterBody2D" parent="." unique_id=1952998610]
-position = Vector2(550, 317)
-scale = Vector2(0.27999985, 0.27999985)
-script = ExtResource("1_11l1o")
-speed = 1500
+[node name="Area2D" type="Area2D" parent="." unique_id=660688298]
 
-[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=413459030]
-position = Vector2(17, 5)
-texture = ExtResource("2_d14el")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1563405851]
-position = Vector2(-21.428583, 89.28577)
-shape = SubResource("CapsuleShape2D_tuyoq")
-
-[node name="Camera2D" type="Camera2D" parent="player" unique_id=1683714481]
-zoom = Vector2(0.26, 0.26)
-limit_left = -2813
-limit_top = -1484
-limit_right = 4164
-limit_bottom = 2378
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-
-[node name="CanvasLayer" type="CanvasLayer" parent="player" unique_id=975881407]
-
-[node name="coinLabel" type="Label" parent="player/CanvasLayer" unique_id=1743351603]
-offset_left = 21.0
-offset_top = 18.0
-offset_right = 238.0
-offset_bottom = 101.0
-theme_override_constants/outline_size = 26
-theme_override_font_sizes/font_size = 60
-text = "    s: 0"
-
-[node name="coinLabelImage" type="Sprite2D" parent="player/CanvasLayer" unique_id=2000601455]
-position = Vector2(43, 93.00001)
-scale = Vector2(0.07208333, 0.07208333)
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=361690437]
+position = Vector2(-7.6233473, 396.41406)
 texture = ExtResource("2_i64fm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=106205902]
+position = Vector2(0.5, -8.5)
+shape = SubResource("CircleShape2D_4nkto")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

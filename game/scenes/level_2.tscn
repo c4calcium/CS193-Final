@@ -1,50 +1,64 @@
 [gd_scene format=3 uid="uid://bnknjuu7sggc6"]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_jm1iu"]
-[ext_resource type="Texture2D" path="res://assets/mc.png" id="2_pbc48"]
-[ext_resource type="Texture2D" path="res://assets/coin.png" id="3_eqxsl"]
+[ext_resource type="PackedScene" uid="uid://cqja3jkys2o68" path="res://scenes/player.tscn" id="1_jm1iu"]
+[ext_resource type="PackedScene" uid="uid://bygwv5d52o52f" path="res://scenes/evil.tscn" id="3_pbc48"]
+[ext_resource type="Texture2D" uid="uid://d2teqnup5ylh0" path="res://assets/grass.jpg" id="4_b4j7a"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
-radius = 420.44
-height = 2835.7158
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eqxsl"]
+size = Vector2(176, 1173.4023)
 
-[node name="player" type="Node2D" unique_id=1555818754]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b4j7a"]
+size = Vector2(1949, 177.21179)
 
-[node name="player" type="CharacterBody2D" parent="." unique_id=1952998610]
-position = Vector2(550, 317)
-scale = Vector2(0.27999985, 0.27999985)
-script = ExtResource("1_jm1iu")
-speed = 1500
+[node name="level_2" type="Node2D" unique_id=130545049]
 
-[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=413459030]
-position = Vector2(17, 5)
-texture = ExtResource("2_pbc48")
+[node name="player" parent="." unique_id=848852499 instance=ExtResource("1_jm1iu")]
+position = Vector2(-2973, 56)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1563405851]
-position = Vector2(-21.428583, 89.28577)
-shape = SubResource("CapsuleShape2D_tuyoq")
+[node name="background" type="Sprite2D" parent="." unique_id=1244762999]
+z_index = -5
+position = Vector2(657, 432.00006)
+scale = Vector2(10.893894, 10.893893)
+texture = ExtResource("4_b4j7a")
 
-[node name="Camera2D" type="Camera2D" parent="player" unique_id=1683714481]
-zoom = Vector2(0.26, 0.26)
-limit_left = -2813
-limit_top = -1484
-limit_right = 4164
-limit_bottom = 2378
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
+[node name="walls" type="Node2D" parent="." unique_id=1689133705]
+position = Vector2(-1717, -1103)
+scale = Vector2(3.614562, 3.614562)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="player" unique_id=975881407]
+[node name="wall" type="StaticBody2D" parent="walls" unique_id=1098757378]
+position = Vector2(-170, 313)
 
-[node name="coinLabel" type="Label" parent="player/CanvasLayer" unique_id=1743351603]
-offset_left = 21.0
-offset_top = 18.0
-offset_right = 238.0
-offset_bottom = 101.0
-theme_override_constants/outline_size = 26
-theme_override_font_sizes/font_size = 60
-text = "    s: 0"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall" unique_id=74825981]
+position = Vector2(-225, 129)
+scale = Vector2(1, 0.9988049)
+shape = SubResource("RectangleShape2D_eqxsl")
 
-[node name="coinLabelImage" type="Sprite2D" parent="player/CanvasLayer" unique_id=2000601455]
-position = Vector2(43, 93.00001)
-scale = Vector2(0.07208333, 0.07208333)
-texture = ExtResource("3_eqxsl")
+[node name="wall2" type="StaticBody2D" parent="walls" unique_id=1268253660]
+position = Vector2(1934, 313)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall2" unique_id=1322022086]
+position = Vector2(-225, 92)
+scale = Vector2(1, 0.9988049)
+shape = SubResource("RectangleShape2D_eqxsl")
+
+[node name="wall3" type="StaticBody2D" parent="walls" unique_id=282564368]
+position = Vector2(667, -188)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall3" unique_id=401452017]
+position = Vector2(-19, -4)
+scale = Vector2(1, 0.9988049)
+shape = SubResource("RectangleShape2D_b4j7a")
+
+[node name="wall4" type="StaticBody2D" parent="walls" unique_id=1828203475]
+position = Vector2(677.5372, 1048.2598)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall4" unique_id=2062534156]
+position = Vector2(-19, -4)
+scale = Vector2(1, 0.9988049)
+shape = SubResource("RectangleShape2D_b4j7a")
+
+[node name="enemies" type="Node2D" parent="." unique_id=1841123380]
+
+[node name="evil" parent="enemies" unique_id=275043679 instance=ExtResource("3_pbc48")]
+position = Vector2(-1065, 416)
+scale = Vector2(0.28000122, 0.28000122)
