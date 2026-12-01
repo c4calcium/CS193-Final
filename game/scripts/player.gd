@@ -19,4 +19,4 @@ func _physics_process(delta):
 
 func coinGot():
 	coins += 1
-	coinLabel.text = "coins: " + str(coins)
+	coinLabel.text = "    s: " + str(coins)
