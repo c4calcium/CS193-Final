@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bygwv5d52o52f" path="res://scenes/evil.tscn" id="3_pbc48"]
 [ext_resource type="Texture2D" uid="uid://d2teqnup5ylh0" path="res://assets/grass.jpg" id="4_b4j7a"]
 [ext_resource type="Script" uid="uid://d2kqaejpvuu4t" path="res://scripts/next_level.gd" id="4_eqxsl"]
+[ext_resource type="Script" uid="uid://dx4hsw1fvfk7s" path="res://scenes/npc.gd" id="5_wo48x"]
+[ext_resource type="Texture2D" uid="uid://bswas0omsm7fd" path="res://assets/nice.png" id="6_y0kc7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eqxsl"]
 size = Vector2(176, 1173.4023)
@@ -13,6 +15,10 @@ size = Vector2(1949, 177.21179)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wo48x"]
 size = Vector2(548, 1484)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ne2mo"]
+radius = 435.0
+height = 1178.0
 
 [node name="level_2" type="Node2D" unique_id=130545049]
 
@@ -75,4 +81,71 @@ script = ExtResource("4_eqxsl")
 position = Vector2(5, 683)
 shape = SubResource("RectangleShape2D_wo48x")
 
+[node name="NPC" type="Area2D" parent="." unique_id=994211362]
+position = Vector2(1807, -237)
+script = ExtResource("5_wo48x")
+
+[node name="Sprite2D" type="Sprite2D" parent="NPC" unique_id=1084214046]
+scale = Vector2(0.28886363, 0.28886363)
+texture = ExtResource("6_y0kc7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC" unique_id=848995849]
+shape = SubResource("CapsuleShape2D_ne2mo")
+
+[node name="talking" type="CanvasLayer" parent="NPC" unique_id=414795221]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="NPC/talking" unique_id=1257685628]
+offset_left = 23.0
+offset_top = 394.0
+offset_right = 2745.5002
+offset_bottom = 1012.0
+scale = Vector2(0.39999998, 0.39999998)
+color = Color(0.9411765, 0.9411765, 0.8352941, 1)
+
+[node name="name" type="Label" parent="NPC/talking" unique_id=1442624767]
+offset_left = 37.000004
+offset_top = 398.0
+offset_right = 243.0
+offset_bottom = 540.0
+scale = Vector2(0.39999998, 0.39999998)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 33
+theme_override_font_sizes/font_size = 103
+text = "gerald"
+
+[node name="text" type="Label" parent="NPC/talking" unique_id=1768116126]
+offset_left = 41.000004
+offset_top = 469.00003
+offset_right = 2618.5002
+offset_bottom = 756.0
+scale = Vector2(0.39999998, 0.39999998)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 33
+theme_override_font_sizes/font_size = 103
+text = "welcome to my store. would you like to buy something?"
+autowrap_mode = 2
+
+[node name="choice1" type="Button" parent="NPC/talking" unique_id=705497625]
+offset_left = 553.0
+offset_top = 282.0
+offset_right = 1110.0
+offset_bottom = 373.0
+theme_override_font_sizes/font_size = 60
+text = "what do you have?"
+
+[node name="choice2" type="Button" parent="NPC/talking" unique_id=1626074722]
+offset_left = 554.0
+offset_top = 173.0
+offset_right = 666.0
+offset_bottom = 264.0
+theme_override_font_sizes/font_size = 60
+text = "no"
+
 [connection signal="body_entered" from="next_level" to="next_level" method="_on_body_entered_2"]
+[connection signal="body_entered" from="NPC" to="NPC" method="_on_body_entered"]
+[connection signal="body_exited" from="NPC" to="NPC" method="_on_body_exited"]
+[connection signal="pressed" from="NPC/talking/choice1" to="NPC" method="_on_choice_1_pressed"]
+[connection signal="pressed" from="NPC/talking/choice2" to="NPC" method="_on_choice_2_pressed"]

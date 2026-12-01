@@ -21,7 +21,7 @@ func move(delta: float) -> void:
 
 func _on_enemy_body_entered(body: Node2D) -> void:
 	if (body.name == "player"):
-		get_tree().change_scene_to_file("res://scenes/menu.tscn")
+		get_tree().change_scene_to_file("res://scenes/death.tscn")
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if (area.name == "sword"):

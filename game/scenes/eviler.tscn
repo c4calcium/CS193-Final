@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xmkbquhx7by4"]
 
-[ext_resource type="Script" uid="uid://bs5ckadqoeglc" path="res://scenes/eviler.gd" id="1_imtln"]
+[ext_resource type="Script" uid="uid://bs5ckadqoeglc" path="res://scripts/eviler.gd" id="1_imtln"]
 [ext_resource type="Texture2D" uid="uid://c4qwqo8kq4kr0" path="res://assets/eviler.png" id="1_ta0tb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_imtln"]

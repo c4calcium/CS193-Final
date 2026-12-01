@@ -35,6 +35,10 @@ func coinGot():
 func _ready() -> void:
 	coinLabel.text = "    s: " + str(coins)
 	swordCollision.disabled = true
+	if (Global.weapon == "stone"):
+		weapon.visible = false
+		weapon = $sword/stone
+		weapon.visible = true
 	
 func attack():
 	onCooldown = true
@@ -47,3 +51,11 @@ func _on_cooldown_timeout() -> void:
 	onCooldown = false
 	attacking = false
 	swordCollision.disabled = true
+	
+func buyWeapon():
+	coins = coins - 3
+	weapon.visible = false
+	weapon = $sword/stone
+	weapon.visible = true
+	coinLabel.text = "    s: " + str(coins)
+	Global.weapon = "stone"

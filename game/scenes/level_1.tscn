@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://d2teqnup5ylh0" path="res://assets/grass.jpg" id="3_fcfvj"]
 [ext_resource type="PackedScene" uid="uid://inpwqqh3ytcp" path="res://scenes/coin.tscn" id="4_5xbjy"]
 [ext_resource type="Script" uid="uid://d2kqaejpvuu4t" path="res://scripts/next_level.gd" id="5_4nkto"]
+[ext_resource type="Script" uid="uid://dx4hsw1fvfk7s" path="res://scenes/npc.gd" id="5_fcfvj"]
+[ext_resource type="Texture2D" uid="uid://bswas0omsm7fd" path="res://assets/nice.png" id="6_pa8r4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ypfh"]
 size = Vector2(176, 1173.4023)
@@ -14,25 +16,16 @@ size = Vector2(1949, 177.21179)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_juaul"]
 size = Vector2(548, 1484)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8ypfh"]
+radius = 435.0
+height = 1178.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pb4e4"]
+size = Vector2(893, 1836)
+
 [node name="level_1" type="Node2D" unique_id=136998656]
 
 [node name="player" parent="." unique_id=848852499 instance=ExtResource("1_5xbjy")]
-
-[node name="CanvasLayer" type="CanvasLayer" parent="player" unique_id=299962379]
-
-[node name="coinLabel" type="Label" parent="player/CanvasLayer" unique_id=949060125]
-offset_left = 21.0
-offset_top = 18.0
-offset_right = 238.0
-offset_bottom = 101.0
-theme_override_constants/outline_size = 26
-theme_override_font_sizes/font_size = 60
-text = "    s: 0"
-
-[node name="coinLabelImage" type="Sprite2D" parent="player/CanvasLayer" unique_id=260141737]
-position = Vector2(43, 93.00001)
-scale = Vector2(0.07208333, 0.07208333)
-texture = ExtResource("3_pa8r4")
 
 [node name="background" type="Sprite2D" parent="." unique_id=1867142749]
 z_index = -5
@@ -98,4 +91,76 @@ script = ExtResource("5_4nkto")
 position = Vector2(5, 683)
 shape = SubResource("RectangleShape2D_juaul")
 
+[node name="NPC" type="Area2D" parent="." unique_id=296237679]
+position = Vector2(3288, 630)
+script = ExtResource("5_fcfvj")
+
+[node name="Sprite2D" type="Sprite2D" parent="NPC" unique_id=2057532747]
+scale = Vector2(0.28886363, 0.28886363)
+texture = ExtResource("6_pa8r4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC" unique_id=1126910915]
+shape = SubResource("CapsuleShape2D_8ypfh")
+
+[node name="talking" type="CanvasLayer" parent="NPC" unique_id=548713108]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="NPC/talking" unique_id=1266372293]
+offset_left = 23.0
+offset_top = 394.0
+offset_right = 2745.5002
+offset_bottom = 1012.0
+scale = Vector2(0.39999998, 0.39999998)
+color = Color(0.9411765, 0.9411765, 0.8352941, 1)
+
+[node name="name" type="Label" parent="NPC/talking" unique_id=318907479]
+offset_left = 37.000004
+offset_top = 398.0
+offset_right = 243.0
+offset_bottom = 540.0
+scale = Vector2(0.39999998, 0.39999998)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 33
+theme_override_font_sizes/font_size = 103
+text = "joey"
+
+[node name="text" type="Label" parent="NPC/talking" unique_id=1814003029]
+offset_left = 41.000004
+offset_top = 469.00003
+offset_right = 247.0
+offset_bottom = 611.0
+scale = Vector2(0.39999998, 0.39999998)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 33
+theme_override_font_sizes/font_size = 103
+text = "hi"
+
+[node name="choice1" type="Button" parent="NPC/talking" unique_id=1049703804]
+offset_left = 553.0
+offset_top = 282.0
+offset_right = 1110.0
+offset_bottom = 373.0
+theme_override_font_sizes/font_size = 60
+text = "how can i get past?"
+
+[node name="choice2" type="Button" parent="NPC/talking" unique_id=636170304]
+offset_left = 993.0
+offset_top = 173.0
+offset_right = 1105.0
+offset_bottom = 264.0
+theme_override_font_sizes/font_size = 60
+text = "bye"
+
+[node name="barrier" type="StaticBody2D" parent="NPC" unique_id=500357648]
+
+[node name="barrier" type="CollisionShape2D" parent="NPC/barrier" unique_id=1413217527]
+position = Vector2(794.5, -43)
+shape = SubResource("RectangleShape2D_pb4e4")
+
 [connection signal="body_entered" from="next_level" to="next_level" method="_on_body_entered"]
+[connection signal="body_entered" from="NPC" to="NPC" method="_on_body_entered"]
+[connection signal="body_exited" from="NPC" to="NPC" method="_on_body_exited"]
+[connection signal="pressed" from="NPC/talking/choice1" to="NPC" method="_on_choice_1_pressed"]
+[connection signal="pressed" from="NPC/talking/choice2" to="NPC" method="_on_choice_2_pressed"]
